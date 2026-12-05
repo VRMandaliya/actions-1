@@ -1,0 +1,19 @@
+name: matrix-Workflows
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+    deploy:
+        strategy:
+            matrix:
+                os: [ubuntu-latest, windows-latest]
+                image: [helloworld, alpine]
+        runs-on: ${{ matrix.os }}
+        steps:
+            - name: Echo Docker Details on ${{ matrix.os }}
+              run: docker info
+              
+            - name: Run images on ${{ matrix.os }}
+              run: docker run ${{ matrix.image }} echo "Hello from ${{ matrix.image }} on ${{ matrix.os }}"
