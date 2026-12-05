@@ -19,9 +19,12 @@ jobs:
     
     deploy:
         needs: docker
+        concurrency:
+            group: production-deploy
+            cancel-in-progress: true
         runs-on: ubuntu-latest
         steps:
            - name: docker run
              run: echo docker run -d -p 8080:80 ${{ env.CONTAINER_REGISTRY }}/${{ env.DOCKER_USERNAME }}/${{ env.IMAGE_NAME }}:latest
            - name: sleep
-             run: sleep 30
+             run: sleep 600
