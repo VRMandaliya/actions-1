@@ -1,6 +1,7 @@
 name: docker-workflow-expression
 on: 
     workflow_dispatch:
+    push:
 
 env:
     CONTAINER_REGISTRY: docker.io
@@ -28,5 +29,6 @@ jobs:
            - name: docker run
              run: |-
                echo docker run -d -p 8080:80 ${{ env.CONTAINER_REGISTRY }}/${{ env.DOCKER_USERNAME }}/${{ env.IMAGE_NAME }}:latest
-               echo "Docker container is running on port 8080." 
+               echo "Docker container is running on port 8080."
+               sleep 100 
 
