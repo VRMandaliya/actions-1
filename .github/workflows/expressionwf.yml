@@ -18,7 +18,7 @@ jobs:
              run: echo docker push ${{ env.CONTAINER_REGISTRY }}/${{ env.DOCKER_USERNAME }}/${{ env.IMAGE_NAME }}:latest
     
     deploy:
-        if: github.ref == 'refs/heads/main'
+#        if: github.ref == 'refs/heads/main'
         needs: docker
         concurrency:
             group: production-deploy
