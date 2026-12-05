@@ -18,7 +18,7 @@ jobs:
              run: echo docker push ${{ env.CONTAINER_REGISTRY }}/${{ env.DOCKER_USERNAME }}/${{ env.IMAGE_NAME }}:latest
     
     deploy:
-#        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main'
         needs: docker
         concurrency:
             group: production-deploy
@@ -28,5 +28,6 @@ jobs:
            - name: docker run
              run: |-
                echo docker run -d -p 8080:80 ${{ env.CONTAINER_REGISTRY }}/${{ env.DOCKER_USERNAME }}/${{ env.IMAGE_NAME }}:latest
-               echo "Docker container is running on port 8080." 
+               echo "Docker container is running on port 8080."
+               sleep 100 
 
