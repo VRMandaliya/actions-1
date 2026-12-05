@@ -1,0 +1,28 @@
+name: Workflow Filters and Activities 
+
+on:
+    workflow_dispatch:
+    schedule:
+        - cron: '0 0 * * *' # Runs every day at midnight
+    push:   
+        branches:
+            - main
+            - '!feature/*'
+            - '!testing/*'
+#        branches-ignore:
+#            - 'testing/*'
+#            - 'feature/**'
+    pull_request:
+        types:
+            - opened
+            - closed
+        paths-ignore:
+            - README.md
+        branches:
+            - main
+jobs:
+
+    hello:
+        runs-on: ubuntu-latest
+        steps:
+           - run: echo This job runs on push to main and pull request events, but not on feature or testing branches. - ${{ github.event_name }}
