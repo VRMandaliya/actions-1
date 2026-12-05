@@ -1,0 +1,27 @@
+name: docker-test-workflow
+on: 
+    workflow_dispatch:
+
+env:
+    CONTAINER_REGISTRY: docker.io
+    DOCKER_USERNAME: vimanda
+    IMAGE_NAME: github-actions-nginx
+jobs:
+    docker:
+        runs-on: ubuntu-latest
+        steps:
+           - name: build 
+             run: echo docker build -t ${{ env.CONTAINER_REGISTRY }}/${{ env.DOCKER_USERNAME }}/${{ env.IMAGE_NAME }}:latest
+           - name: docker login
+             run: echo docker login ${{ env.CONTAINER_REGISTRY }} -u ${{ env.DOCKER_USERNAME }} --password-=${{ secrets.DOCKER_PASSWORD }}
+           - name: docker push
+             run: echo docker push ${{ env.CONTAINER_REGISTRY }}/${{ env.DOCKER_USERNAME }}/${{ env.IMAGE_NAME }}:latest
+    
+    deploy:
+        needs: docker
+        runs-on: ubuntu-latest
+        steps:
+           - name: docker run
+             run: echo docker run -d -p 8080:80 ${{ env.CONTAINER_REGISTRY }}/${{ env.DOCKER_USERNAME }}/${{ env.IMAGE_NAME }}:latest
+           - name: sleep
+             run: sleep 30
