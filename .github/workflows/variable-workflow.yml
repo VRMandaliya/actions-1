@@ -1,6 +1,7 @@
 name: Variable Workflow
 
-on: [push]
+on: 
+  workflow_dispatch:
 env:
     CONTAINER_REGISTRY: docker.io
     DOCKER_USERNAME: vimanda
@@ -45,3 +46,5 @@ jobs:
                     echo "Docker container is running on port 8080."
                     docker ps
                     curl -f -s -S http://localhost:8080
+
+                    
